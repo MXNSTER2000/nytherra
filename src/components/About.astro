@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import { avatarImg, links } from "../data/site";
+---
+
+<section id="about" class="about-section">
+  <div class="container about reveal">
+    <div class="about-photo">
+      <Image src={avatarImg} alt="Nytherra's avatar" widths={[96, 192]} sizes="160px" />
+    </div>
+    <div class="about-body">
+      <h2 class="section-title" style="text-align:left">About me</h2>
+      <p class="greeting">Greetings...... Welcome to my house &gt;.&lt;</p>
+      <p>
+        I'm <strong>Nytherra</strong> — I love making cute little things for VTubers ♡ From
+        fully rigged Live2D models that breathe and blink, to sparkly emote packs that make your
+        chat melt, to cozy chibi YCHs for you and your duo.
+      </p>
+      <p>
+        I value warm, transparent communication — you'll always know where your commission
+        stands, with friendly progress updates along the way. Let's bring your character to
+        life together!
+      </p>
+      <div class="socials">
+        <a href={links.vgen} target="_blank" rel="noopener" class="btn btn-primary">VGen ✦</a>
+        <a href={links.twitter} target="_blank" rel="noopener" class="btn btn-ghost">𝕏 Twitter</a>
+        <a href={links.youtube} target="_blank" rel="noopener" class="btn btn-ghost">▶ YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .about-photo {
+    width: 220px;
+    aspect-ratio: 1;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 5px solid var(--accent-soft);
+    transform: rotate(-2deg);
+    margin-inline: auto;
+  }
+
+  .greeting {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 4px 0 12px;
+  }
+
+  .about-body p {
+    margin-bottom: 14px;
+    max-width: 640px;
+  }
+
+  .socials {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .about-body p {
+      margin-inline: auto;
+    }
+
+    .socials {
+      justify-content: center;
+    }
+  }
+</style>

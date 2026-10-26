@@ -1,0 +1,135 @@
+---
+import { links } from "../data/site";
+---
+
+<section id="contact" class="contact-section">
+  <div class="container contact-card reveal">
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <h2>Ready to bring your character to life?</h2>
+    <p>
+      Send your references and ideas — I'll get back to you with a quote. Warm, transparent
+      communication from sketch to final delivery ♡
+    </p>
+    <div class="terms">
+      <span class="term-chip">✦ Commercial use OK</span>
+      <span class="term-chip">✦ Unlimited sketch revisions</span>
+      <span class="term-chip">✦ NSFW: slight</span>
+      <span class="term-chip">✦ Friendly progress updates</span>
+    </div>
+    <div class="contact-actions">
+      <a href={links.vgen} target="_blank" rel="noopener" class="btn btn-primary btn-big"
+        >✦ Commission me on VGen</a
+      >
+      <a href={links.twitter} target="_blank" rel="noopener" class="btn btn-ghost">Say hi on X</a>
+    </div>
+    <p class="custom-note">
+      Looking for something else? Custom inquiries are welcome on VGen too.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 House of Nytherra — made with ♡ and sparkles</span>
+    <a href={links.vgen} target="_blank" rel="noopener">vgen.co/houseofnytherra</a>
+  </div>
+</footer>
+
+<style>
+  .contact-section {
+    background: var(--section-grad-2);
+  }
+
+  .contact-card {
+    position: relative;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    padding: 56px 32px;
+    overflow: hidden;
+  }
+
+  .contact-card h2 {
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    color: var(--plum);
+    margin-bottom: 14px;
+  }
+
+  .contact-card > p {
+    color: var(--text-soft);
+    max-width: 520px;
+    margin: 0 auto 24px;
+  }
+
+  .sparkle {
+    position: absolute;
+    color: var(--gold);
+    animation: twinkle 2.4s infinite ease-in-out;
+  }
+
+  .s1 { top: 24px; left: 32px; font-size: 1.5rem; }
+  .s2 { bottom: 28px; right: 36px; font-size: 1.2rem; animation-delay: 1s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .terms {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .term-chip {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .btn-big {
+    font-size: 1.1rem;
+    padding: 16px 32px;
+  }
+
+  .custom-note {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+    background: var(--surface);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    font-weight: 700;
+  }
+</style>

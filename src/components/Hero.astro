@@ -1,0 +1,222 @@
+---
+import { Image } from "astro:assets";
+import { heroImages, links } from "../data/site";
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-text reveal">
+      <span class="status-pill"><span class="dot"></span> Available for new projects</span>
+      <h1>House of <span class="accent">Nytherra</span></h1>
+      <p class="tagline">
+        Cute little things for VTubers ♡ Live2D model art, rigging, emotes, illustrations and
+        character sheets — made with love and sparkles.
+      </p>
+      <div class="hero-actions">
+        <a href={links.vgen} target="_blank" rel="noopener" class="btn btn-primary"
+          >✦ Commission me on VGen</a
+        >
+        <a href="#work" class="btn btn-ghost">View my work</a>
+      </div>
+      <div class="hero-meta">
+        <span class="stars">★★★★★</span>
+        <span><strong>5.0</strong> from 17 reviews</span>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="art-main">
+        <Image src={heroImages.main} alt="Live2D model showcase by Nytherra" widths={[480, 720, 960]} sizes="(max-width: 900px) 92vw, 460px" />
+      </div>
+      <div class="art-float art-float-1">
+        <Image src={heroImages.small1} alt="Dark angel VTuber model art" widths={[160, 240]} sizes="140px" />
+      </div>
+      <div class="art-float art-float-2">
+        <Image src={heroImages.small2} alt="Close-up anime portrait" widths={[160, 240]} sizes="140px" />
+      </div>
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        Array.from({ length: 2 }).map(() => (
+          <span>
+            Live2D Art ✦ Rigging ✦ Emotes ✦ Illustrations ✦ Character Sheets ✦ Debut Packages ✦
+            Chibi YCH ✦ VBridger Rigging ✦
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 64px 0 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 56px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--status-bg);
+    color: var(--status-text);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2eb67d;
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    color: var(--plum);
+    margin-bottom: 16px;
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .tagline {
+    font-size: 1.15rem;
+    color: var(--text-soft);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-soft);
+  }
+
+  .stars {
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .hero-art {
+    position: relative;
+    justify-self: center;
+  }
+
+  .art-main {
+    width: min(430px, 80vw);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 6px solid var(--surface);
+    transform: rotate(2deg);
+  }
+
+  .art-float {
+    position: absolute;
+    width: 130px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 5px solid var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .art-float-1 {
+    bottom: -28px;
+    left: -40px;
+    transform: rotate(-6deg);
+  }
+
+  .art-float-2 {
+    top: -24px;
+    right: -30px;
+    transform: rotate(5deg);
+  }
+
+  .sparkle {
+    position: absolute;
+    color: var(--gold);
+    animation: twinkle 2.4s infinite ease-in-out;
+  }
+
+  .s1 { top: 8%; left: -6%; font-size: 1.4rem; }
+  .s2 { bottom: 14%; right: -8%; font-size: 1.1rem; animation-delay: 0.8s; }
+  .s3 { top: 48%; right: -12%; font-size: 0.9rem; animation-delay: 1.4s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+  }
+
+  .marquee {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    white-space: nowrap;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 700;
+    color: var(--text-soft);
+    animation: scroll 28s linear infinite;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .tagline {
+      margin-inline: auto;
+    }
+
+    .hero-actions, .hero-meta {
+      justify-content: center;
+    }
+
+    .art-float-1 { left: -12px; }
+    .art-float-2 { right: -12px; }
+  }
+</style>

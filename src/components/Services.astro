@@ -1,0 +1,266 @@
+---
+import { Image } from "astro:assets";
+import { services, serviceCategories, extras, links, type Service } from "../data/site";
+---
+
+<section id="commissions" class="services-section">
+  <div class="container">
+    <h2 class="section-title reveal">Commissions</h2>
+    <p class="section-sub reveal">
+      All requests go through <a href={links.vgen} target="_blank" rel="noopener" class="inline-link">VGen</a> —
+      prices may vary with model difficulty and are negotiable. NSFW: slight.
+    </p>
+
+    <div class="tabs reveal" role="tablist" aria-label="Commission categories">
+      {
+        serviceCategories.map((cat, i) => (
+          <button
+            class="tab"
+            role="tab"
+            data-cat={cat.id}
+            aria-selected={i === 0 ? "true" : "false"}
+          >
+            {cat.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="cards-grid">
+      {
+        services.map((s: Service) => (
+          <article class="card reveal" data-cat={s.category}>
+            <div class="card-cover">
+              <Image src={s.cover} alt={`${s.title} — sample by Nytherra`} widths={[400, 640, 900]} sizes="(max-width: 700px) 92vw, 360px" />
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>{s.title}</h3>
+                <span class="price">from {s.priceFrom}</span>
+              </div>
+              <p class="card-tagline">{s.tagline}</p>
+              <ul>
+                {s.points.map((p) => (
+                  <li>✦ {p}</li>
+                ))}
+              </ul>
+              <a href={links.vgen} target="_blank" rel="noopener" class="btn btn-primary card-btn">
+                Request
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="extras reveal">
+      <h4>✨ Add-ons & extras</h4>
+      <div class="extras-list">
+        {
+          extras.map((e) => (
+            <span class="extra-chip">
+              {e.label} <strong>{e.price}</strong>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    background: var(--section-grad);
+  }
+
+  .inline-link {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .inline-link:hover {
+    text-decoration: underline;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .tab {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-weight: 700;
+    font-family: "Quicksand", sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(216, 74, 99, 0.3);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 26px;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, display 0s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card.hidden {
+    display: none;
+  }
+
+  .card-cover {
+    height: 170px;
+    overflow: hidden;
+  }
+
+  .card-cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-cover :global(img) {
+    transform: scale(1.05);
+  }
+
+  .card-body {
+    padding: 22px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .card-head h3 {
+    font-size: 1.2rem;
+    color: var(--plum);
+  }
+
+  .price {
+    color: var(--accent);
+    font-weight: 800;
+    white-space: nowrap;
+    font-size: 0.95rem;
+  }
+
+  .card-tagline {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    margin: 6px 0 12px;
+  }
+
+  .card ul {
+    list-style: none;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .card li {
+    font-size: 0.93rem;
+    padding: 4px 0;
+    color: var(--text);
+  }
+
+  .card li:first-of-type {
+    margin-top: 0;
+  }
+
+  .card-btn {
+    justify-content: center;
+  }
+
+  .extras {
+    margin-top: 40px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--accent);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .extras h4 {
+    color: var(--plum);
+    margin-bottom: 14px;
+  }
+
+  .extras-list {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .extra-chip {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 480px) {
+    .card-cover {
+      height: 150px;
+    }
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".tab");
+  const cards = document.querySelectorAll<HTMLElement>(".card");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        t.classList.toggle("active", t === tab);
+        t.setAttribute("aria-selected", String(t === tab));
+      });
+      const cat = tab.dataset.cat;
+      cards.forEach((card) => {
+        const show = card.dataset.cat === cat;
+        card.classList.toggle("hidden", !show);
+        if (show) card.classList.add("visible");
+      });
+    });
+  });
+  // default: activate first tab
+  tabs[0]?.click();
+</script>
